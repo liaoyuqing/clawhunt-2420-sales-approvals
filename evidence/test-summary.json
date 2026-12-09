@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-12-09T03:08:38.846Z",
+  "command": "node scripts/run-tests.mjs (npx vitest run --reporter=verbose)",
+  "exitCode": 0,
+  "wallClockMs": 31395,
+  "testFiles": 5,
+  "testFilesFailed": 0,
+  "tests": 24,
+  "passed": 24,
+  "failed": 0,
+  "skipped": 0,
+  "logFile": "evidence/vitest.log",
+  "reportFile": "evidence/vitest-report.json",
+  "files": [
+    {
+      "file": "ac1-waited-red.test.tsx",
+      "passed": 3,
+      "failed": 0,
+      "tests": [
+        {
+          "title": "AC1 等待超过 48 小时的审批在列表中标红 48h 以上为 red、24h~48h 为 orange、24h 以内为 normal",
+          "status": "passed",
+          "durationMs": 183.04550000000017
+        },
+        {
+          "title": "AC1 等待超过 48 小时的审批在列表中标红 超过 48h 的行同时带 .row-overdue 与 data-overdue=true，其余行不带",
+          "status": "passed",
+          "durationMs": 104.42599999999948
+        },
+        {
+          "title": "AC1 等待超过 48 小时的审批在列表中标红 边界：恰好 48h 不是红，恰好 24h 不是橙",
+          "status": "passed",
+          "durationMs": 0.9973000000027241
+        }
+      ]
+    },
+    {
+      "file": "ac2-reject-min-chars.test.tsx",
+      "passed": 4,
+      "failed": 0,
+      "tests": [
+        {
+          "title": "AC2 驳回意见少于 10 字时提交按钮禁用 0/1/5/10 字时按钮状态与字符计数同步",
+          "status": "passed",
+          "durationMs": 424.77730000000156
+        },
+        {
+          "title": "AC2 驳回意见少于 10 字时提交按钮禁用 只用空白字符不算数（trim 后计数）",
+          "status": "passed",
+          "durationMs": 199.14949999999953
+        },
+        {
+          "title": "AC2 驳回意见少于 10 字时提交按钮禁用 9 字仍禁用，补到 10 字启用，删回 9 字再次禁用",
+          "status": "passed",
+          "durationMs": 220.95060000000012
+        },
+        {
+          "title": "AC2 驳回意见少于 10 字时提交按钮禁用 意见达到 10 字后提交成功，抽屉关闭",
+          "status": "passed",
+          "durationMs": 428.2605000000003
+        }
+      ]
+    },
+    {
+      "file": "ac3-no-batch-approve.test.tsx",
+      "passed": 4,
+      "failed": 0,
+      "tests": [
+        {
+          "title": "AC3 页面中不存在批量同意入口 页面上不存在标注为「批量同意/全部同意」的按钮或链接",
+          "status": "passed",
+          "durationMs": 163.24340000000302
+        },
+        {
+          "title": "AC3 页面中不存在批量同意入口 表格没有选择列、没有勾选框（结构上无法多选）",
+          "status": "passed",
+          "durationMs": 83.86209999999846
+        },
+        {
+          "title": "AC3 页面中不存在批量同意入口 同意操作只在打开详情后出现，且同一时刻全页只有一个同意按钮",
+          "status": "passed",
+          "durationMs": 211.1703000000016
+        },
+        {
+          "title": "AC3 页面中不存在批量同意入口 每张审批只能单独进入详情：逐个打开得到各自独立的审批链",
+          "status": "passed",
+          "durationMs": 198.84249999999884
+        }
+      ]
+    },
+    {
+      "file": "ac4-409-refetch.test.tsx",
+      "passed": 4,
+      "failed": 0,
+      "tests": [
+        {
+          "title": "AC4 接口返回 409 时显示提示并重新拉取详情 打开详情即 409：先提示，再自动重拉，最终渲染详情",
+          "status": "passed",
+          "durationMs": 329.28129999999874
+        },
+        {
+          "title": "AC4 接口返回 409 时显示提示并重新拉取详情 409 只消费一次：重新打开同一审批不再报错",
+          "status": "passed",
+          "durationMs": 339.5037000000011
+        },
+        {
+          "title": "AC4 接口返回 409 时显示提示并重新拉取详情 提交操作遇 409：提示 + 自动重拉详情 + 回到只读态",
+          "status": "passed",
+          "durationMs": 467.3072000000029
+        },
+        {
+          "title": "AC4 接口返回 409 时显示提示并重新拉取详情 非 409 错误不会伪装成 409 提示（直接抛普通错误）",
+          "status": "passed",
+          "durationMs": 12.87380000000121
+        }
+      ]
+    },
+    {
+      "file": "scope-drawer.test.tsx",
+      "passed": 9,
+      "failed": 0,
+      "tests": [
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 三个 Tab 存在，待我审批显示角标数量 6",
+          "status": "passed",
+          "durationMs": 180.0851999999977
+        },
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 列表九列齐全",
+          "status": "passed",
+          "durationMs": 74.431700000001
+        },
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 抽屉含六个区块，行明细三段价格对比正确",
+          "status": "passed",
+          "durationMs": 301.2850999999973
+        },
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 审批链时间线含跳过步骤及其原因",
+          "status": "passed",
+          "durationMs": 178.86209999999846
+        },
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 与上一版本差异展示让利率与成交月租变化",
+          "status": "passed",
+          "durationMs": 172.89979999999923
+        },
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 线索跟进只显示最近 3 条",
+          "status": "passed",
+          "durationMs": 155.9883000000009
+        },
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 已处理 Tab 不再显示同意/驳回按钮",
+          "status": "passed",
+          "durationMs": 104.0496000000021
+        },
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 我发起的 Tab：提交人可撤回 pending 审批",
+          "status": "passed",
+          "durationMs": 263.4409000000014
+        },
+        {
+          "title": "本单范围 — Tab、列表列与详情抽屉 我发起的 Tab 中已同意的审批不显示撤回按钮",
+          "status": "passed",
+          "durationMs": 125.04630000000179
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "sales-approvals-center",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "S3-SALES-032 quotation approval center for a mock member-space platform (React + TS + TDesign).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "shots": "node scripts/capture-screenshots.mjs",
+    "ac": "node scripts/emit-ac-states.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "tdesign-react": "^1.11.5",
+    "tdesign-icons-react": "^0.4.1",
+    "dayjs": "^1.11.13"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

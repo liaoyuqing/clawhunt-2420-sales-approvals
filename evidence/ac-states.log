@@ -1,0 +1,22 @@
+# 审批中心 AC 状态对照（机器可读，UTF-8 无 BOM）
+# 生成命令: node scripts/emit-ac-states.mjs  （数据源 evidence/test-summary.json + evidence/shots.json）
+# 字段: AC | 状态项 | 期望值 | 实测值 | 证据文件
+AC1 | 等待>48h 的行在列表中带红色样式（Real Chromium computed color） | color = rgb(208, 49, 45) | rgb(208, 49, 45) | evidence/tab-pending.png + evidence/ac1-wait-over-48h-red.png (shots.json)
+AC1 | 24h<等待<=48h 的行标橙（computed color） | color = rgb(224, 113, 10) | rgb(224, 113, 10) | evidence/tab-pending.png
+AC1 | 超 48h 行带语义标记 data-overdue="true" 与 class row-overdue | 2 行 | 2 行 (rows=6) | evidence/tab-pending.png
+AC1 | 组件测试：data-level/data-overdue/边界（48h/24h） | PASS | PASS (ac1-waited-red.test.tsx) | evidence/vitest.log
+AC2 | 驳回意见 2 字时提交按钮禁用（真实浏览器） | disabled=true | True | evidence/ac2-reject-disabled.png
+AC2 | 组件测试：0/1/5/9 字禁用，10 字启用，空白不算数 | PASS | PASS (ac2-reject-min-chars.test.tsx) | evidence/vitest.log
+AC2 | 仅空白字符不算有效意见 | PASS | PASS (ac2-reject-min-chars.test.tsx) | evidence/vitest.log
+AC3 | 控件标签中不存在「批量同意/全部同意」 | PASS | PASS (ac3-no-batch-approve.test.tsx) | evidence/vitest.log + evidence/tab-pending.png
+AC3 | 表格无选择列 / 无 checkbox | 0 个 checkbox | PASS | evidence/vitest.log
+AC3 | 同意按钮只在抽屉内，且全页同一时刻仅 1 个 | 1 | PASS | evidence/vitest.log + evidence/ac1-detail-drawer.png
+AC4 | 409 提示文案 | 报价已变更，请刷新后重新审阅 | 报价已变更，请刷新后重新审阅 | evidence/ac4-quote-changed.png
+AC4 | 409 后自动重新拉取详情 | data-refetched=1 | 1 | evidence/ac4-quote-changed.png
+AC4 | 组件测试：409 → 提示 → 重拉 → 渲染详情 | PASS | PASS (ac4-409-refetch.test.tsx) | evidence/vitest.log
+AC4 | 组件测试：提交操作遇 409 → 回只读态并重拉 | PASS | PASS (ac4-409-refetch.test.tsx) | evidence/vitest.log
+范围 | 三个 Tab + 待我审批角标数量 | 6 | PASS (badge=6) | evidence/tab-pending.png
+范围 | 我发起的 Tab | OK | OK bytes=52240 | evidence/tab-initiated.png
+范围 | 已处理 Tab | OK | OK bytes=62813 | evidence/tab-processed.png
+范围 | 详情抽屉六个区块 + 跳过原因 | 6 区块 + skipped step | OK bytes=106615 | evidence/ac1-detail-drawer.png
+范围 | 线索跟进只显示最近 3 条 | 3 | PASS | evidence/vitest.log + evidence/ac1-detail-drawer.png

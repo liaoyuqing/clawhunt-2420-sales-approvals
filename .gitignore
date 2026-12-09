@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+coverage/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Internal coordination notes - not part of the deliverable
+DISPATCH.md
+REQUIREMENT.md
+session-id.txt
+HANDOFF.md
+REVIEW.md
+BLOCKER.md

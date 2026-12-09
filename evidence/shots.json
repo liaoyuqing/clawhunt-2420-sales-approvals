@@ -1,0 +1,52 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "shots": [
+    {
+      "file": "tab-pending.png",
+      "url": "http://127.0.0.1:49282/#/sales/approvals",
+      "note": "待我审批: 6 rows, badge=6, 2 red overdue rows, red=rgb(208, 49, 45) bg=rgb(255, 248, 248) orange=rgb(224, 113, 10)",
+      "bytes": 75212
+    },
+    {
+      "file": "ac1-wait-over-48h-red.png",
+      "url": "http://127.0.0.1:49282/#/sales/approvals (pending)",
+      "note": "list table close-up: red=rgb(208, 49, 45) orange=rgb(224, 113, 10) rowBg=rgb(255, 248, 248)",
+      "bytes": 55664
+    },
+    {
+      "file": "tab-initiated.png",
+      "url": "http://127.0.0.1:49282/#/sales/approvals",
+      "note": "我发起的 tab",
+      "bytes": 52240
+    },
+    {
+      "file": "tab-processed.png",
+      "url": "http://127.0.0.1:49282/#/sales/approvals",
+      "note": "已处理 tab",
+      "bytes": 62813
+    },
+    {
+      "file": "ac1-detail-drawer.png",
+      "url": "http://127.0.0.1:49282/#/sales/approvals",
+      "note": "detail drawer AP-2026-0417 v3: sections=section-summary,section-lines,section-route,section-chain,section-diff,section-followups skippedStep=True",
+      "bytes": 106615
+    },
+    {
+      "file": "ac2-reject-disabled.png",
+      "url": "http://127.0.0.1:49282/#/sales/approvals",
+      "note": "reject mode with 2/10 chars: submit disabled=True hint='已输入 2/10 字，不足 10 字时提交按钮禁用'",
+      "bytes": 111657
+    },
+    {
+      "file": "ac4-quote-changed.png",
+      "url": "http://127.0.0.1:49282/#/sales/approvals",
+      "note": "409 notice='报价已变更，请刷新后重新审阅' data-refetched=1",
+      "bytes": 102470
+    }
+  ],
+  "assertionFailures": [],
+  "generatedAt": "2026-12-09T03:06:16Z"
+}
